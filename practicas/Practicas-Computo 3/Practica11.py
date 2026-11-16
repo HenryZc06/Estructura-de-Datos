@@ -16,12 +16,13 @@
 # Cree una función recursiva contar_digitos(n) que retorne la cantidad de dígitos que integran un número entero positivo dividiendo entre 10 sucesivamente.
 
 def contar_digitos(n):
-    if n >= 1: 
-        return contar_digitos(n // 10) + 1
-    else:
+    if n < 0:          # Si es negativo, lo rechaza devolviendo 0
         return 0
+    if n < 10:         # Si es 0, 1, 2 
+        return 1
+    return contar_digitos(n // 10) + 1
 
-print(contar_digitos(5))
+print(contar_digitos(123456789))
 
 # Ejercicio 3: Búsqueda del Elemento Máximo en una Lista
 # Diseñe una función recursiva maximo_recursivo(lista) que compare la cabeza de la lista con el máximo obtenido de 
